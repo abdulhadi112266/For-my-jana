@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffd5e4">
+<title>For Jana ♡</title>
+<style>
+:root{--pink:#ffd5e4;--deep:#e85d91;--ink:#55263a;--paper:#fffdfd}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif;color:var(--ink)}
+body{background:var(--pink);overflow-x:hidden}
+button{font:inherit}
+.screen{min-height:100svh;display:none;align-items:center;justify-content:center;padding:28px 18px;text-align:center;position:relative;overflow:hidden}
+.screen.active{display:flex}
+.panel{width:min(760px,100%);margin:auto;position:relative;z-index:2}
+h1{font-size:clamp(2rem,7vw,4rem);line-height:1.12;margin:0 0 18px}
+h2{font-size:clamp(1.65rem,5vw,2.7rem);line-height:1.2;margin:0 0 18px}
+p{font-size:clamp(1.05rem,3.3vw,1.35rem);line-height:1.75;margin:12px auto;max-width:680px}
+.small{font-size:.95rem;opacity:.8}
+.primary{border:0;border-radius:999px;padding:13px 25px;background:var(--deep);color:white;font-weight:bold;cursor:pointer;box-shadow:0 8px 22px #c64c7b38;margin-top:20px}
+.primary:active{transform:scale(.97)}
+#intro{background:#050307;color:white}
+#intro .primary{background:#ed78a5}
+#introText{max-width:620px}
+.heart{position:fixed;z-index:1;pointer-events:none;animation:float 6s linear forwards;opacity:.9}
+@keyframes float{from{transform:translateY(105vh) rotate(0);opacity:0}15%{opacity:.9}to{transform:translateY(-15vh) rotate(30deg);opacity:0}}
+.gallery-wrap{width:min(1100px,100%);margin:10px auto 0}
+.gallery{display:flex;gap:17px;align-items:flex-start;overflow-x:auto;padding:28px 8px 24px;scroll-snap-type:x mandatory}
+.polaroid{flex:0 0 190px;scroll-snap-align:center;background:white;padding:9px 9px 0;box-shadow:0 9px 22px #72354d25;position:relative;transform:rotate(var(--tilt));}
+.polaroid:nth-child(even){margin-top:34px}
+.polaroid:nth-child(3n){margin-top:12px}
+.polaroid:before{content:"";position:absolute;width:2px;height:30px;background:#b87b91;top:-30px;left:50%}
+.polaroid img{display:block;width:100%;height:205px;object-fit:cover;background:#f5dce5;cursor:pointer}
+.polaroid .caption{min-height:72px;display:flex;align-items:center;justify-content:center;padding:9px 5px 12px;font-size:13px;line-height:1.35;color:#63364a}
+#lightbox{position:fixed;inset:0;background:#180b12eF;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+#lightbox.open{display:flex}
+#lightbox .large{width:min(520px,94vw);max-height:88svh;background:white;padding:11px 11px 0;box-shadow:0 18px 55px #0008}
+#lightbox img{width:100%;max-height:65svh;object-fit:contain;display:block;background:#f8e8ee}
+#lightCaption{color:#63364a;padding:15px 9px 18px;font-size:clamp(14px,3.6vw,18px);line-height:1.45}
+.close{position:absolute;top:15px;right:18px;border:0;border-radius:50%;width:42px;height:42px;background:white;color:#54253a;font-size:25px;cursor:pointer}
+.quote{font-style:italic;color:#a33d6a;font-size:clamp(1.1rem,3.7vw,1.55rem);margin:22px auto}
+.proposal-actions{height:110px;position:relative;display:flex;justify-content:center;align-items:center;gap:22px;margin-top:18px}
+#noBtn{background:#fff;color:#b34d76;border:2px solid #e98caf;border-radius:999px;padding:12px 24px;position:relative;transition:left .12s,top .12s}
+#yesBtn{background:#df4d86;color:white;border:0;border-radius:999px;padding:13px 28px;font-weight:bold}
+#celebrate{background:linear-gradient(135deg,#ffd5e4,#fff0f5)}
+.cat{font-size:clamp(4rem,18vw,8rem);margin:8px}
+@media(max-width:520px){.polaroid{flex-basis:165px}.polaroid img{height:180px}.screen{padding:24px 15px}}
+</style>
+</head>
+<body>
+<audio id="song" preload="none" loop>
+  <source src="assets/song.mp3" type="audio/mpeg">
+</audio>
+
+<section class="screen active" id="intro">
+  <div class="panel">
+    <h1 id="introText">hey jana, before you start press this button to bring colours like you brought colours into my life ♡</h1>
+    <button class="primary" id="startBtn">bring the colours</button>
+  </div>
+</section>
+
+<section class="screen" id="galleryScreen">
+ <div class="panel">
+  <h2>A little gallery of my favourite person ♡</h2>
+  <p class="small">Tap any picture to open it — tap the picture or ✕ to close it.</p>
+  <div class="gallery-wrap"><div class="gallery" id="gallery"></div></div>
+  <button class="primary next">Continue ♡</button>
+ </div>
+</section>
+
+<section class="screen">
+ <div class="panel">
+  <h2>Your eyes ♡</h2>
+  <p>There is something about your eyes that I can never properly explain. I could look at them a thousand times and still find something new to admire.</p>
+  <div class="quote">“Some things are beautiful without even trying. Your eyes are one of them.”</div>
+  <p>They have this way of making an ordinary moment feel special. I hope you know how lovely they are.</p>
+  <button class="primary next">Next ♡</button>
+ </div>
+</section>
+
+<section class="screen">
+ <div class="panel">
+  <h2>Your face, your smile ♡</h2>
+  <p>Your smile is genuinely one of my favourite sights. When you laugh, it makes me happy in a way I can't put into a neat little sentence.</p>
+  <div class="quote">“If I could keep one little moment on repeat, it would be you laughing.”</div>
+  <p>And yes, I notice the tiny expressions too. Every version of your smile has its own magic.</p>
+  <button class="primary next">Next ♡</button>
+ </div>
+</section>
+
+<section class="screen">
+ <div class="panel">
+  <h2>Your little details ♡</h2>
+  <p>Your nose, your lips, the way your expressions change when you're telling me something — I adore all those little details that make you, you.</p>
+  <div class="quote">“It's never just one thing. It's the whole collection of little things that make you Jana.”</div>
+  <button class="primary next">Next ♡</button>
+ </div>
+</section>
+
+<section class="screen">
+ <div class="panel">
+  <h2>Your hair & all your expressions ♡</h2>
+  <p>Even on days when you think you look ordinary, I still see someone wonderfully lovely. I love the way you look when you're happy, focused, sleepy, or being your usual dramatic self.</p>
+  <div class="quote">“You don't have to be posing to be picture-perfect.”</div>
+  <button class="primary next">Next ♡</button>
+ </div>
+</section>
+
+<section class="screen">
+ <div class="panel">
+  <h2>And one thing I hope you never forget ♡</h2>
+  <p>You never have to compete with anyone or become someone else to be appreciated. The things I cherish about you are not a checklist — they're part of who you are.</p>
+  <div class="quote">“You are not replaceable to me, Jana. There is no ‘better’ version of you that I'm waiting to find.”</div>
+  <p>I choose to care for you as you are, and I want my actions to keep making that clear.</p>
+  <button class="primary next">Next ♡</button>
+ </div>
+</section>
+
+<section class="screen">
+ <div class="panel">
+  <h2>About that question you once asked me…</h2>
+  <p>You wondered what would happen if I lost patience or found someone “better.” Jana, I don't want you living with that worry. A relationship isn't a search for an upgrade. It's about understanding each other, being patient, and choosing to work through things together.</p>
+  <p>I can't promise that every day will be perfect, but I can promise to keep communicating, keep trying, and never make you feel like you have to earn your place in my life.</p>
+  <div class="quote">“I don't want someone else. I want to keep building something good with you.”</div>
+  <button class="primary next">One last thing… ♡</button>
+ </div>
+</section>
+
+<section class="screen" id="proposal">
+ <div class="panel">
+  <h2>Janaaa, one last question…</h2>
+  <h1>Will you marry me? ♡</h1>
+  <div class="proposal-actions" id="proposalActions">
+   <button id="yesBtn">YESSS ♡</button>
+   <button id="noBtn">No 🙃</button>
+  </div>
+  <p class="small">Choose carefully, madam 😭💕</p>
+ </div>
+</section>
+
+<section class="screen" id="celebrate">
+ <div class="panel">
+  <h1>yaaaayyyyy you my wifeeeyyy nowww 😭💕</h1>
+  <div class="cat">😽💗</div>
+  <p>Sending you the biggest little kiss, Jana. Here's to all the happy moments still waiting for us. ♡</p>
+ </div>
+</section>
+
+<div id="lightbox" aria-modal="true" role="dialog" aria-label="Photo">
+ <button class="close" id="closeLightbox" aria-label="Close">×</button>
+ <div class="large">
+  <img id="largePhoto" src="" alt="Jana">
+  <div id="lightCaption"></div>
+ </div>
+</div>
+
+<script>
+const photoData = [
+ ["assets/jana-funny-01.jpg","POV: I opened my gallery for one second and got distracted by you again. 😭💕"],
+ ["assets/jana-funny-02.jpg","This picture has two main characters: you, and my inability to stop smiling at you. 😂"],
+ ["assets/jana-funny-03.jpg","Ma’am, please explain how you manage to be this cute without even trying. I need answers. 😭"],
+ ["assets/jana-smile-04.jpg","A smile I could never get tired of seeing. ♡"],
+ ["assets/jana-smile-05.jpg","How are you this effortlessly lovely?"],
+ ["assets/jana-smile-06.jpg","One of those pictures that instantly makes my day better. 💗"],
+ ["assets/jana-smile-07.jpg","My favourite view, even from miles away. ♡"],
+ ["assets/jana-smile-08.jpg","You have no idea how much happiness this face brings me."],
+ ["assets/jana-smile-09.jpg","If pretty had a favourite picture, I'd need this whole gallery. 😭💕"],
+ ["assets/jana-smile-10.jpg","Just Jana being Jana — and me being completely fond of her."]
+];
+const gallery=document.getElementById('gallery');
+photoData.forEach((item,i)=>{
+ const card=document.createElement('div'); card.className='polaroid'; card.style.setProperty('--tilt',`${(i%2===0?-1:1)*(1+(i%3))}deg`);
+ const img=document.createElement('img'); img.src=item[0]; img.alt='Jana photo '+(i+1); img.loading='lazy';
+ img.onerror=()=>{img.style.objectFit='contain';img.alt='Photo file missing: '+item[0];img.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="360"><rect width="100%" height="100%" fill="#f8e8ee"/><text x="50%" y="46%" text-anchor="middle" fill="#9b5570" font-size="16">Add photo file</text><text x="50%" y="55%" text-anchor="middle" fill="#9b5570" font-size="12">'+item[0].split('/').pop()+'</text></svg>');};
+ const cap=document.createElement('div'); cap.className='caption'; cap.textContent=item[1];
+ img.addEventListener('click',()=>openPhoto(item));
+ card.append(img,cap); gallery.append(card);
+});
+const lightbox=document.getElementById('lightbox');
+function openPhoto(item){document.getElementById('largePhoto').src=item[0];document.getElementById('lightCaption').textContent=item[1];lightbox.classList.add('open');}
+function closePhoto(){lightbox.classList.remove('open');}
+document.getElementById('closeLightbox').addEventListener('click',closePhoto);
+document.getElementById('largePhoto').addEventListener('click',closePhoto);
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)closePhoto();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto();});
+
+const screens=[...document.querySelectorAll('.screen')];let current=0;
+function showScreen(index){screens[current].classList.remove('active');current=index;screens[current].classList.add('active');window.scrollTo(0,0);}
+document.getElementById('startBtn').addEventListener('click',()=>{
+ document.body.style.background='var(--pink)';
+ for(let i=0;i<22;i++){const h=document.createElement('div');h.className='heart';h.textContent=['♡','♥','💗'][i%3];h.style.left=Math.random()*100+'vw';h.style.fontSize=(18+Math.random()*28)+'px';h.style.animationDuration=(4+Math.random()*4)+'s';document.body.append(h);setTimeout(()=>h.remove(),8500);}
+ const song=document.getElementById('song');song.volume=.55;song.play().catch(()=>{});
+ showScreen(1);
+});
+document.querySelectorAll('.next').forEach(btn=>btn.addEventListener('click',()=>showScreen(current+1)));
+document.getElementById('yesBtn').addEventListener('click',()=>showScreen(screens.indexOf(document.getElementById('celebrate'))));
+const noBtn=document.getElementById('noBtn'), actions=document.getElementById('proposalActions');
+function dodge(){const area=actions.getBoundingClientRect();const maxX=Math.max(0,area.width-noBtn.offsetWidth);const maxY=Math.max(0,area.height-noBtn.offsetHeight);noBtn.style.position='absolute';noBtn.style.left=Math.random()*maxX+'px';noBtn.style.top=Math.random()*maxY+'px';}
+noBtn.addEventListener('pointerenter',dodge);
+noBtn.addEventListener('touchstart',e=>{e.preventDefault();dodge();},{passive:false});
+</script>
+</body>
+</html>
